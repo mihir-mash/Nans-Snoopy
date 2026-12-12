@@ -53,6 +53,7 @@ describe('supplied assets', () => {
       assets.home.preview,
       ...assets.backgrounds.flatMap((g) => [...g.layers, ...g.reference]),
       ...assets.photos,
+      ...assets.vases,
       ...Object.values(assets.audio),
     ].sort()
     expect(listed).toEqual(files)

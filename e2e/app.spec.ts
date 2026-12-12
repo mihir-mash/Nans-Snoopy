@@ -46,7 +46,8 @@ test('wake, continuous rubbing, loving click, reward persistence and collection'
   await page.reload()
   await expect(actor).toHaveClass(/sleeping/)
   await page.locator('[data-collection]').click()
-  await expect(page.getByText('From Snoopy', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Lily 1, Snoopy' }).click()
+  await expect(page.getByText('A little gift from Snoopy, because you gave him lots of love!')).toBeVisible()
   expect((await readSave(page)).lilyCount).toBe(1)
 })
 test('inactivity pauses while games are open and sleep uses total idle time', async ({ page }) => {

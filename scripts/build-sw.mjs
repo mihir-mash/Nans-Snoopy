@@ -22,6 +22,7 @@ async function walk(dir) {
 const built = (await walk(dist)).map((f) => '/' + path.relative(dist, f).replaceAll('\\', '/'))
 const included = new Set([
   ...inventory.home.layers,
+  ...inventory.vases,
   ...inventory.backgrounds.flatMap((b) => b.layers),
   ...Object.values(inventory.audio),
 ])

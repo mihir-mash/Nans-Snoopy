@@ -393,108 +393,6 @@
   width: 15px;
   height: 20px;
 }
-.collection-body {
-  min-height: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding: clamp(12px, 3vw, 32px);
-  gap: 14px;
-}
-.album-heading {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  border-bottom: 2px dashed #d3c9b4;
-  padding-bottom: 12px;
-}
-.album-heading h3 {
-  font-size: 27px;
-}
-.album-heading p,
-.empty-album p {
-  font-size: 13px;
-  color: #606354;
-}
-.album-flower {
-  display: grid;
-  place-items: center;
-  width: 51px;
-  height: 51px;
-  background: #f4ddd4;
-  border: 1.5px solid #ba9c91;
-  border-radius: 6px;
-}
-.album-flower .sprite {
-  width: 28px;
-  height: 39px;
-}
-.empty-album {
-  min-height: 0;
-  margin: auto;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 12px;
-  max-width: 320px;
-}
-.empty-album .sprite {
-  width: auto;
-  height: clamp(60px, 14vh, 128px);
-}
-.empty-album h3 {
-  font-size: 23px;
-  font-weight: 600;
-}
-.flower-pages {
-  display: grid;
-  flex: 1;
-  min-height: 0;
-  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.flower-pages article {
-  border: 1.5px solid #c5b99e;
-  background: #fffaf0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 6px;
-  border-radius: 5px;
-}
-.flower-pages article .sprite {
-  width: 25%;
-  max-width: 40px;
-  height: 70%;
-  max-height: 66px;
-}
-.flower-pages strong,
-.flower-pages time {
-  display: block;
-}
-.flower-pages strong {
-  font-size: 16px;
-}
-.flower-pages time {
-  font-size: 10px;
-  color: #696d5d;
-}
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  font-size: 13px;
-}
-.pagination button {
-  width: 34px;
-  height: 29px;
-}
-.pagination button:disabled {
-  opacity: 0.45;
-}
 @media (max-width: 750px) and (orientation: portrait) {
   .tic-body {
     grid-template-columns: 1fr;
@@ -594,17 +492,6 @@
   }
   .word-friend p {
     display: none;
-  }
-  .flower-pages article {
-    flex-direction: column;
-    text-align: center;
-  }
-  .flower-pages article .sprite {
-    width: 26px;
-    height: 48px;
-  }
-  .flower-pages strong {
-    font-size: 14px;
   }
 }
 @media (orientation: landscape) and (max-height: 480px) {
@@ -706,38 +593,6 @@
   .flight-card .action {
     min-height: 26px;
     font-size: 13px;
-  }
-  .collection-body {
-    padding: 7px 14px;
-    gap: 5px;
-  }
-  .album-heading {
-    padding-bottom: 4px;
-  }
-  .album-heading h3 {
-    font-size: 20px;
-  }
-  .album-flower {
-    width: 30px;
-    height: 32px;
-  }
-  .album-flower .sprite {
-    height: 27px;
-  }
-  .empty-album {
-    gap: 5px;
-  }
-  .empty-album .sprite {
-    height: 45px;
-  }
-  .empty-album h3 {
-    font-size: 17px;
-  }
-  .flower-pages {
-    gap: 5px;
-  }
-  .pagination button {
-    height: 22px;
   }
   .modal-paper {
     padding: 15px;

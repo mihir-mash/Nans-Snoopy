@@ -5,7 +5,13 @@ import type { Difficulty } from '../games/tic/engine'
 
 export type Source = 'Snoopy' | 'Tic-tac-toe' | 'Flappy Snoopy' | 'Wordle'
 export type Result = 'wins' | 'losses' | 'draws'
-export type Lily = { id: string; source: Source; at: number }
+export type LilyDetails = {
+  difficulty?: Difficulty
+  milestone?: number
+  answer?: string
+  guesses?: number
+}
+export type Lily = { id: string; source: Source; at: number; details?: LilyDetails }
 export type Puzzle = { id: string; answer: string; guesses: string[] }
 type Totals = { total: number; wins: number; losses: number; draws: number }
 const totals = (): Totals => ({ total: 0, wins: 0, losses: 0, draws: 0 })
@@ -124,9 +130,9 @@ export function parseProgress(raw: string | null): Progress {
 export const uid = () =>
   globalThis.crypto?.randomUUID?.() ??
   Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)
-export function giveLily(p: Progress, id: string, source: Source) {
+export function giveLily(p: Progress, id: string, source: Source, details?: LilyDetails) {
   if (p.lilies.some((l) => l.id === id)) return false
-  p.lilies.push({ id, source, at: Date.now() })
+  p.lilies.push({ id, source, at: Date.now(), ...(details && { details }) })
   p.lilyCount = p.lilies.length
   return true
 }
@@ -137,7 +143,7 @@ export function finishMatch(p: Progress, id: string, result: Result, difficulty:
     stats.total++
     stats[result]++
   }
-  return result === 'wins' && giveLily(p, 'tic-' + id, 'Tic-tac-toe')
+  return result === 'wins' && giveLily(p, 'tic-' + id, 'Tic-tac-toe', { difficulty })
 }
 export function startRun(p: Progress, id: string) {
   if (Object.hasOwn(p.flappy.runs, id)) return
@@ -151,7 +157,7 @@ export function passPipe(p: Progress, id: string, score: number) {
   p.flappy.passed++
   p.flappy.high = Math.max(p.flappy.high, score)
   if (score % gameConfig.lilyEvery) return false
-  const earned = giveLily(p, 'flight-' + id + '-' + score, 'Flappy Snoopy')
+  const earned = giveLily(p, 'flight-' + id + '-' + score, 'Flappy Snoopy', { milestone: score })
   if (earned) p.flappy.lilies++
   return earned
 }
@@ -175,7 +181,7 @@ export function submitWord(p: Progress, id: string, row: number, guess: string) 
     p.word.streak++
     p.word.distribution[row]++
     p.word.maxStreak = Math.max(p.word.maxStreak, p.word.streak)
-    return giveLily(p, 'word-' + id, 'Wordle')
+    return giveLily(p, 'word-' + id, 'Wordle', { answer: q.answer, guesses: row + 1 })
   }
   p.word.losses++
   p.word.streak = 0

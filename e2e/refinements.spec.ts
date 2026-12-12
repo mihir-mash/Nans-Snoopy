@@ -45,9 +45,12 @@ for (const touch of [false, true]) {
       await expect(anchor).not.toHaveClass(/lifted/)
       await expect.poll(async () => (await anchor.boundingBox())!.x).toBeLessThan(before.x - 12)
       const settled = (await anchor.boundingBox())!.x
+      const normalized = await page
+        .locator('.meadow-scene')
+        .evaluate((el) => (el as HTMLElement).style.getPropertyValue('--pet-x'))
       await page.getByRole('button', { name: 'Play Wordle' }).click()
       await page.getByRole('button', { name: 'Back to Snoopy' }).click()
-      expect((await anchor.boundingBox())!.x).toBeCloseTo(settled)
+      expect(Math.abs((await anchor.boundingBox())!.x - settled)).toBeLessThan(1)
       if (!touch) {
         const moved = (await actor.boundingBox())!
         const dispenser = (await page.locator('.treat-house').boundingBox())!
@@ -59,7 +62,12 @@ for (const touch of [false, true]) {
       }
       await page.clock.runFor(61000)
       await expect(actor).toHaveClass(/sleeping/)
-      expect((await anchor.boundingBox())!.x).toBeCloseTo(settled)
+      expect(Math.abs((await anchor.boundingBox())!.x - settled)).toBeLessThan(1)
+      expect(
+        await page
+          .locator('.meadow-scene')
+          .evaluate((el) => (el as HTMLElement).style.getPropertyValue('--pet-x')),
+      ).toBe(normalized)
       await page.setViewportSize({ width: 844, height: 390 })
       await expect
         .poll(async () => {

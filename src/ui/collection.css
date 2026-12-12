@@ -1,0 +1,236 @@
+.game-window.collection {
+  background: #b9ddf1;
+}
+.collection-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.4dvh, 14px);
+  padding: clamp(9px, 2dvh, 22px) clamp(9px, 2vw, 24px);
+}
+.collection-total {
+  flex: none;
+  color: #344d53;
+  font-size: clamp(14px, 2.4dvh, 20px);
+  font-weight: 750;
+}
+.collection-total strong {
+  font-size: 1.25em;
+  font-weight: 900;
+}
+.vase-shelf {
+  position: relative;
+  container-type: size;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--vases), minmax(0, 1fr));
+  align-items: end;
+  justify-items: center;
+  padding-bottom: 13px;
+  isolation: isolate;
+}
+.vase-shelf::before {
+  content: '';
+  position: absolute;
+  bottom: calc(3px + var(--shelf-rise));
+  left: 2%;
+  right: 2%;
+  height: 13px;
+  border: 2px solid #67584b;
+  border-radius: 3px;
+  background: #f4d9a6;
+  box-shadow:
+    inset 0 -4px #c69367,
+    0 4px 0 #6c8b9845;
+}
+.vase-slot {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  margin-bottom: var(--shelf-rise);
+}
+.vase-shelf::before,
+.vase-slot,
+.lily-memory {
+  --shelf-rise: clamp(0px, calc((100cqh - 275px) / 2), 145px);
+}
+.vase-display {
+  width: min(100%, 230px, calc((100cqh - 7px) * 160 / 185));
+  aspect-ratio: 160 / 185;
+  position: relative;
+}
+.vase-display::before {
+  content: '';
+  position: absolute;
+  width: 39%;
+  height: 5%;
+  left: 30.5%;
+  bottom: -2%;
+  border-radius: 50%;
+  background: #8d62544d;
+}
+.vase-display.full::before {
+  width: 44%;
+  left: 28%;
+  background: #8d625478;
+}
+.vase-illustration,
+.vase-illustration img {
+  position: absolute;
+  pointer-events: none;
+}
+.vase-illustration {
+  inset: 0;
+}
+.vase-illustration.filling .vase-current,
+.vase-illustration.complete .vase-current {
+  animation: vase-blend 0.32s ease-out both;
+}
+.vase-previous {
+  animation: vase-away 0.32s ease-out both;
+}
+.vase-illustration.arriving {
+  animation: vase-arrival 0.42s ease-out both;
+}
+.vase-illustration.complete::after,
+.vase-illustration.filling::after {
+  content: '✦';
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  color: #fffae2;
+  text-shadow: 1px 2px #906640;
+  animation: vase-sparkle 0.48s ease-out both;
+}
+@keyframes vase-blend {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vase-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vase-arrival {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes vase-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 -7px;
+  }
+}
+.flower-hotspot {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: max(23px, 17%);
+  height: max(23px, 15%);
+  border-radius: 50%;
+  padding: 0;
+  transform: translate(-50%, -50%);
+}
+.flower-hotspot span {
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.flower-hotspot[aria-pressed='true'] span,
+.flower-hotspot:focus-visible span {
+  box-shadow:
+    0 0 0 2px #fff8d8,
+    0 0 0 3px #80654e;
+  background: #fff9d742;
+}
+@media (hover: hover) {
+  .flower-hotspot:hover span {
+    background: #fff9d765;
+  }
+}
+.lily-memory {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(14px + var(--shelf-rise));
+  left: 50%;
+  translate: -50% 0;
+  width: min(100%, 460px);
+  border: 2px solid #6b6250;
+  border-radius: 9px;
+  padding: 9px 40px 9px 13px;
+  background: #fff8e9;
+  box-shadow: 2px 3px #789aa5;
+  font-size: clamp(12px, 2dvh, 15px);
+  font-weight: 750;
+  line-height: 1.25;
+  animation: sheet-in 0.17s ease-out;
+}
+.memory-close {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  width: 33px;
+  height: 31px;
+  font-size: 22px;
+  line-height: 1;
+}
+.memory-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 4px;
+  font-size: 0.86em;
+  color: #605c4b;
+}
+.memory-details span::before {
+  content: '· ';
+}
+.collection-empty {
+  font-size: 14px;
+  color: #344d53;
+}
+.collection .pagination {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #344d53;
+}
+.collection .pagination button {
+  width: 42px;
+  min-height: 33px;
+  background: #fff8e9;
+}
+.collection .pagination button:disabled {
+  opacity: 0.47;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .collection-body {
+    gap: 5px;
+    padding-block: 6px;
+  }
+  .lily-memory {
+    padding-block: 5px;
+  }
+  .collection .pagination button {
+    min-height: 28px;
+  }
+}

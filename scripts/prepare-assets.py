@@ -77,6 +77,7 @@ manifest={
     "backgrounds":[{"layers":[url(f) for f in sorted(folder.glob("[0-9]*.png"),key=lambda f:int(f.stem))],
                     "reference":[url(folder/"orig.png"),url(folder/"orig_big.png")]} for folder in sorted((flappy/"backgrounds").iterdir())],
     "photos":[url(f) for f in photos],
+    "vases":[url(ASSETS/"items"/f"vase_{state}.png") for state in ("empty",1,2,3,4,5)],
     "audio":{f.stem:url(f) for f in sorted(audio.glob("*.mp3"))}
 }
 config=ROOT/"src/config"

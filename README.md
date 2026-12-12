@@ -58,12 +58,12 @@ The main layout lives in `src/App.tsx`. Pet transitions and gesture tracking liv
 
 ## Artwork, photographs, and sound
 
-The [asset inventory](src/config/assetInventory.json) maps all 88 supplied files under `public/assets`. The originals remain in their supplied folders and retain their filenames, including the uppercase S in `Sleep_1.png`.
+The [asset inventory](src/config/assetInventory.json) maps all 94 supplied files under `public/assets`. The originals remain in their supplied folders and retain their filenames, including the uppercase S in `Sleep_1.png`.
 
 | Supplied folder | Use |
 | --- | --- |
 | `snoopy/` | Eleven frames for sleeping, standing, petting, sitting, hurt, loving, giving a lily, happy, sad, and thinking. |
-| `items/` | `heart.png` for touch particles and `liliiesss.png` for rewards and the collection. |
+| `items/` | `heart.png` for touch particles and `liliiesss.png` for rewards and the collection. The six vase PNGs show zero through five lilies. |
 | `backgrounds/home/` | Northleaf sky, far, mid, near, and cloud layers on a shared scale. The supplied preview is the alignment reference. A small grass surface grounds Snoopy’s feet. |
 | `games/tic-tac-toe/` | `x.png` is Woodstock and `snoopy_o.png` is Snoopy. |
 | `games/flappy/` | `fly.png` for flight and `crash.png` for landing. The four background packs use 6, 4, 4, and 3 numbered layers. The original composites are retained as references. |
@@ -121,7 +121,7 @@ The manifest requests standalone display. iOS controls the status bar, safe area
 
 ## Local progress and offline updates
 
-Progress is saved under `nans-meadow.progress.v1` in LocalStorage. Each lily has a unique event ID, a source, and a timestamp. Match completion, puzzle solving, and flight milestones commit their statistics and flower together. A completed game cannot award again on reload. Where Web Locks are available, tabs serialize writes and re-read the latest save. Wordle keeps the current puzzle, completed guesses, streaks, guess distribution, and answer history. Each new launch starts Snoopy asleep while keeping the collection and statistics.
+Progress is saved under `nans-meadow.progress.v1` in LocalStorage. Each lily has a unique event ID, a source, and a timestamp. Vases are derived from this list at display time. New game lilies include the relevant difficulty, score milestone, or Wordle answer and guess count. Older records stay readable with the details available at the time. The memory text is editable in `src/content/lilyMemories.json`. Composite flower positions are measured in `src/config/vaseHotspots.ts`. Match completion, puzzle solving, and flight milestones commit their statistics and flower together. A completed game cannot award again on reload. Where Web Locks are available, tabs serialize writes and re-read the latest save. Wordle keeps the current puzzle, completed guesses, streaks, guess distribution, and answer history. Each new launch starts Snoopy asleep while keeping the collection and statistics.
 
 Dialogue sequence counters use `nans-meadow.dialogue.v1`. Music and SFX have independent mute settings and gain controls in the Sound panel. A genuine gesture unlocks audio, and backgrounding the app pauses playback. Blocked audio leaves the games playable.
 

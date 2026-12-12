@@ -334,6 +334,14 @@
     "/assets/games/flappy/obstacles/31.jpeg",
     "/assets/games/flappy/obstacles/32.jpeg"
   ],
+  "vases": [
+    "/assets/items/vase_empty.png",
+    "/assets/items/vase_1.png",
+    "/assets/items/vase_2.png",
+    "/assets/items/vase_3.png",
+    "/assets/items/vase_4.png",
+    "/assets/items/vase_5.png"
+  ],
   "audio": {
     "background": "/assets/games/audio/background.mp3",
     "hit": "/assets/games/audio/hit.mp3",
