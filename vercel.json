@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    },
+    {
+      "source": "/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    },
+    {
+      "source": "/assets/(backgrounds|games|items|snoopy)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    },
+    {
+      "source": "/(display|ui)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-cache" }]
+    }
+  ]
+}

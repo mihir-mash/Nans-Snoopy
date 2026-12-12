@@ -17,7 +17,22 @@ async function fill(urls) {
     await Promise.all(urls.slice(i, i + 4).map((url) => cacheFile(cache, url)))
 }
 self.addEventListener('install', (event) => {
-  event.waitUntil(fill(core))
+  event.waitUntil(
+    (async () => {
+      await fill(core)
+      // Rewarm the optional photographs if an earlier build started caching them.
+      for (const key of await caches.keys()) {
+        if (!key.startsWith(prefix) || key === cacheName) continue
+        const previous = await caches.open(key)
+        if (
+          (await previous.keys()).some((request) => photos.includes(new URL(request.url).pathname))
+        ) {
+          await fill(photos).catch(() => {})
+          break
+        }
+      }
+    })(),
+  )
 })
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -35,13 +50,22 @@ self.addEventListener('fetch', (event) => {
   const req = event.request,
     url = new URL(req.url)
   if (req.method !== 'GET' || url.origin !== self.location.origin) return
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
     event.respondWith(
       (async () => {
+        const shell = async () => await (await caches.open(cacheName)).match('/index.html')
         try {
-          return await fetch(req)
+          const response = await fetch(req)
+          // Honor online authorization and redirects, even when the shell is cached.
+          if (!response.ok || response.redirected) return response
+          const revision = /<meta name="meadow-build" content="([a-f0-9]+)"/.exec(
+            await response.clone().text(),
+          )?.[1]
+          // The next worker takes over after all old app windows close.
+          if (revision && cacheName !== prefix + revision) return (await shell()) || response
+          return response
         } catch {
-          return (await (await caches.open(cacheName)).match('/index.html')) || Response.error()
+          return (await shell()) || Response.error()
         }
       })(),
     )

@@ -107,7 +107,7 @@ A private GitHub repository restricts source access. The deployed site has its o
 1. Create a **private** GitHub repository. One way to configure protection before any photos go online is to start with an innocuous placeholder site in that repository. Import the placeholder into Vercel and let it create the project.
 2. In the Vercel project, open **Security → Deployment Protection** or find **Deployment Protection** under Settings. Enable **Vercel Authentication** and select **All Deployments**. Include the production domain, preview URLs, and generated deployment URLs. Grant Anouk access through the host and check how she signs in. [Vercel’s production protection instructions](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan)
 3. Use a signed-out private window to confirm that the placeholder page and a directly requested placeholder asset both require authorization. Once verified, commit this project’s sources, supplied assets, display copies, UI icons, scripts, and lockfile to your private repository. The included `.gitignore` excludes dependencies, build output, and test results.
-4. Select **Vite** as the framework preset, use the project root, set the build command to `npm run build`, and set the output directory to `dist`. Choose Node.js 22.12+ or 24. Deploy the private repository through the protected Vercel project over HTTPS. [Vercel’s getting-started guide](https://vercel.com/docs/getting-started-with-vercel)
+4. Set Vercel’s root to the project directory and select Node.js **24.x**. The included [vercel.json](vercel.json) sets the Vite preset, `npm ci`, `npm run build`, and the `dist` output directory. The worker and mutable assets revalidate through HTTP. Deploy through the protected Vercel project over HTTPS. [Vercel’s build settings](https://vercel.com/docs/builds/configure-a-build)
 5. Verify the deployed page and `/assets/games/flappy/obstacles/01.jpeg` in a signed-out window on both production and preview domains. Then sign in as an authorized user, open the meadow, and play a game.
 
 ## Install on Anouk’s iPhone
@@ -127,6 +127,28 @@ Dialogue sequence counters use `nans-meadow.dialogue.v1`. Music and SFX have ind
 
 The production service worker caches the shell, fonts, display sprites, background layers, and sound files. Opening Flappy requests the 32 personal photos from the same origin in small batches. After downloading, they remain in the authorized browser’s cache for offline use. A first offline visit with a partial photo cache uses the available photos and a plain pipe surface for any missing image. The flight and collision rules still work.
 
-The cache version includes content hashes. After an update, closing all open copies lets the next worker activate and replace old app caches. Progress uses separate storage and survives normal app updates at the same origin. Local sessions on different devices, hostnames, ports, or installed browser contexts can have separate collections.
+The cache version includes content hashes. During an update, the installed worker continues using its matching app shell. Close all tabs and Home Screen windows for the site, then reopen to let the waiting worker take over. The next worker replaces obsolete app caches and attempts to refresh previously downloaded Flappy photographs. Progress uses separate storage and survives normal app updates at the same origin. Local sessions on different devices, hostnames, ports, or installed browser contexts can have separate collections.
+
+### Clear a development playthrough once
+
+An unused production origin starts fresh automatically. Automated tests use isolated browser profiles. This procedure is for a browser or Home Screen app you previously played in and want to reset. It permanently erases the two app save records at the selected origin, so run it only against development or preview playthroughs you mean to discard.
+
+1. Close other copies of the app at that address. Open the testing app in your laptop browser and open Developer Tools → **Console**. Repeat for each address you actually used, such as `http://127.0.0.1:5173` or `http://127.0.0.1:4173`. A different hostname or port can have a different save.
+2. Run these two commands in the app’s console and reload.
+
+```js
+localStorage.removeItem('nans-meadow.progress.v1')
+localStorage.removeItem('nans-meadow.dialogue.v1')
+```
+
+3. On iPhone, for the same precise reset, enable **Settings → Apps → Safari → Advanced → Web Inspector**, connect the iPhone to a Mac, and use the Mac Safari **Develop** menu to inspect the testing tab or Home Screen app itself. Run the same two commands in its Console and reopen the app. If you lack a Mac and the test app has its own dedicated hostname, use **Settings → Apps → Safari → Advanced → Website Data** and delete only that hostname’s entry if listed. That option also removes the site’s sign-in and offline assets. Check the Home Screen copy separately, since it can keep a separate save. Use a new dedicated test hostname if you need to preserve other apps on the existing host. [Apple’s Safari website-data instructions](https://support.apple.com/en-gb/105082) · [WebKit’s remote inspection guide](https://webkit.org/web-inspector/enabling-web-inspector/)
+
+The first visit after the reset shows Snoopy sleeping and one empty vase. The reset leaves the offline cache alone when you use the Console commands. The app never clears progress on launch, refresh, or update.
+
+### Asset clearance before publishing
+
+The [Northleaf download](https://northleafstudio.itch.io/pixel-parallax-backgrounds-6-themes) permits its background in personal and commercial games, and the repository retains its supplied terms. The [CraftPix terms](https://craftpix.net/file-licenses/) permit distribution of games under the applicable asset licence and restrict distribution of art files on their own. The repository records the CraftPix terms link, so confirm the exact pack names and acquisition terms for the supplied Flappy backgrounds. The release includes the playable layers and omits unused reference composites and original sprite copies. Nunito and SCOWL notices ship with the build.
+
+The repository does not identify the source or redistribution terms of the eight MP3s or the rights for the supplied Snoopy and Woodstock artwork. Confirm web distribution permission for these assets and permission to share the personal photos before uploading the game. Keep the Vercel project protected, and test a direct JPEG URL in a signed-out browser before sharing.
 
 An authorized device can retain cached photos after sign-out. Clear the site’s stored data on that device to remove cached assets and local progress. Browser storage quotas, private browsing, and storage eviction can affect retention. When a save write fails, the app continues in memory. [MDN’s browser storage guide](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)

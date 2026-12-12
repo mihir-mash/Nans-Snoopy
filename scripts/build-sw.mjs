@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
+import { readdir, readFile, writeFile, mkdir, copyFile, unlink } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 const dist = path.resolve('dist')
@@ -20,12 +20,30 @@ async function walk(dir) {
   ).flat()
 }
 const built = (await walk(dist)).map((f) => '/' + path.relative(dist, f).replaceAll('\\', '/'))
+const files = new Set(built)
+const sourceOnly = [
+  ...Object.values(inventory.sprites).map((sprite) => sprite.original),
+  inventory.home.preview,
+  ...inventory.backgrounds.flatMap((background) => background.reference),
+]
 const included = new Set([
   ...inventory.home.layers,
   ...inventory.vases,
   ...inventory.backgrounds.flatMap((b) => b.layers),
   ...Object.values(inventory.audio),
 ])
+const manifest = JSON.parse(await readFile(path.join(dist, 'manifest.webmanifest'), 'utf8'))
+for (const file of [
+  ...sourceOnly,
+  ...included,
+  ...inventory.photos,
+  ...Object.values(inventory.sprites).map((sprite) => sprite.src),
+  ...manifest.icons.map((icon) => icon.src),
+  '/display/icon-180.png',
+]) {
+  if (!files.has(file)) throw new Error(`Missing or miscapitalized production asset: ${file}`)
+}
+for (const file of sourceOnly) await unlink(path.join(dist, file))
 const core = built.filter(
   (f) =>
     included.has(f) ||
@@ -39,6 +57,12 @@ for (const f of [...core, ...inventory.photos].sort())
 const template = await readFile('scripts/sw-template.js', 'utf8')
 hash.update(template)
 const version = hash.digest('hex').slice(0, 16)
+const indexPath = path.join(dist, 'index.html')
+const index = await readFile(indexPath, 'utf8')
+await writeFile(
+  indexPath,
+  index.replace('</head>', `<meta name="meadow-build" content="${version}" />\n</head>`),
+)
 await writeFile(
   path.join(dist, 'sw.js'),
   template
