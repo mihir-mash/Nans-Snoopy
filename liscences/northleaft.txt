@@ -1,0 +1,17 @@
+Northleaf Studio - Free Pixel Parallax Background: Day Meadow (5 layers)
+
+day_meadow/: layer0_sky (opaque) + 4 transparent layers (far, mid, near, clouds), 320x180 px each, plus preview.png.
+All layers tile horizontally (seamless left/right), so you can scroll them endlessly.
+Suggested scroll scales: sky 0, far 0.15, mid 0.4, near 0.7, clouds 0.05 (or a slow autoscroll).
+Scale with nearest-neighbour (2x = 640x360, 4x = 1280x720, 6x = 1920x1080).
+
+Godot 4 setup (Parallax2D, editor steps + a one-script version):
+https://northleafstudio.itch.io/pixel-parallax-backgrounds-6-themes/devlog
+
+Full pack: 6 themes (Meadow, Sunset, Night, Desert, Snow, Cave), same size and layout:
+https://northleafstudio.itch.io/pixel-parallax-backgrounds-6-themes
+More free Northleaf assets: https://northleafstudio.itch.io
+
+LICENSE: royalty-free for personal and commercial games. No credit required (appreciated). You may not resell or redistribute as an asset pack.
+
+Made with AI assistance.

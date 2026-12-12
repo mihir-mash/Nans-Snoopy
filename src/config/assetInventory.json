@@ -1,0 +1,346 @@
+{
+  "sprites": {
+    "stand": {
+      "original": "/assets/snoopy/snoop_stand_1.png",
+      "src": "/display/stand.png",
+      "bounds": [
+        75,
+        2,
+        151,
+        117
+      ],
+      "size": [
+        76,
+        115
+      ]
+    },
+    "blink": {
+      "original": "/assets/snoopy/snoop_stand_2.png",
+      "src": "/display/blink.png",
+      "bounds": [
+        75,
+        2,
+        151,
+        117
+      ],
+      "size": [
+        76,
+        115
+      ]
+    },
+    "sleep1": {
+      "original": "/assets/snoopy/Sleep_1.png",
+      "src": "/display/sleep1.png",
+      "bounds": [
+        55,
+        6,
+        172,
+        195
+      ],
+      "size": [
+        117,
+        189
+      ]
+    },
+    "sleep2": {
+      "original": "/assets/snoopy/sleep_2.png",
+      "src": "/display/sleep2.png",
+      "bounds": [
+        55,
+        6,
+        172,
+        195
+      ],
+      "size": [
+        117,
+        189
+      ]
+    },
+    "sit": {
+      "original": "/assets/snoopy/snoopy_idle.png",
+      "src": "/display/sit.png",
+      "bounds": [
+        19,
+        3,
+        104,
+        125
+      ],
+      "size": [
+        85,
+        122
+      ]
+    },
+    "hurt": {
+      "original": "/assets/snoopy/fall_hurt.png",
+      "src": "/display/hurt.png",
+      "bounds": [
+        14,
+        54,
+        118,
+        110
+      ],
+      "size": [
+        104,
+        56
+      ]
+    },
+    "love": {
+      "original": "/assets/snoopy/loving.png",
+      "src": "/display/love.png",
+      "bounds": [
+        22,
+        12,
+        106,
+        116
+      ],
+      "size": [
+        84,
+        104
+      ]
+    },
+    "happy": {
+      "original": "/assets/snoopy/happ.png",
+      "src": "/display/happy.png",
+      "bounds": [
+        15,
+        0,
+        112,
+        128
+      ],
+      "size": [
+        97,
+        128
+      ]
+    },
+    "sad": {
+      "original": "/assets/snoopy/sad.png",
+      "src": "/display/sad.png",
+      "bounds": [
+        1,
+        5,
+        117,
+        123
+      ],
+      "size": [
+        116,
+        118
+      ]
+    },
+    "give": {
+      "original": "/assets/snoopy/snoop_lilyyyy.png",
+      "src": "/display/give.png",
+      "bounds": [
+        25,
+        84,
+        183,
+        262
+      ],
+      "size": [
+        158,
+        178
+      ]
+    },
+    "think": {
+      "original": "/assets/snoopy/thinking.png",
+      "src": "/display/think.png",
+      "bounds": [
+        18,
+        36,
+        167,
+        154
+      ],
+      "size": [
+        149,
+        118
+      ]
+    },
+    "heart": {
+      "original": "/assets/items/heart.png",
+      "src": "/display/heart.png",
+      "bounds": [
+        18,
+        21,
+        110,
+        107
+      ],
+      "size": [
+        92,
+        86
+      ]
+    },
+    "lily": {
+      "original": "/assets/items/liliiesss.png",
+      "src": "/display/lily.png",
+      "bounds": [
+        135,
+        52,
+        245,
+        232
+      ],
+      "size": [
+        110,
+        180
+      ]
+    },
+    "woodstock": {
+      "original": "/assets/games/tic-tac-toe/x.png",
+      "src": "/display/woodstock.png",
+      "bounds": [
+        22,
+        6,
+        110,
+        121
+      ],
+      "size": [
+        88,
+        115
+      ]
+    },
+    "snoopy": {
+      "original": "/assets/games/tic-tac-toe/snoopy_o.png",
+      "src": "/display/snoopy.png",
+      "bounds": [
+        6,
+        23,
+        112,
+        105
+      ],
+      "size": [
+        106,
+        82
+      ]
+    },
+    "fly": {
+      "original": "/assets/games/flappy/fly.png",
+      "src": "/display/fly.png",
+      "bounds": [
+        30,
+        56,
+        172,
+        188
+      ],
+      "size": [
+        142,
+        132
+      ]
+    },
+    "crash": {
+      "original": "/assets/games/flappy/crash.png",
+      "src": "/display/crash.png",
+      "bounds": [
+        19,
+        49,
+        113,
+        79
+      ],
+      "size": [
+        94,
+        30
+      ]
+    }
+  },
+  "home": {
+    "layers": [
+      "/assets/backgrounds/home/layer0_sky.png",
+      "/assets/backgrounds/home/layer1_far.png",
+      "/assets/backgrounds/home/layer2_mid.png",
+      "/assets/backgrounds/home/layer3_near.png",
+      "/assets/backgrounds/home/layer4_clouds.png"
+    ],
+    "preview": "/assets/backgrounds/home/preview.png"
+  },
+  "backgrounds": [
+    {
+      "layers": [
+        "/assets/games/flappy/backgrounds/bg1/1.png",
+        "/assets/games/flappy/backgrounds/bg1/2.png",
+        "/assets/games/flappy/backgrounds/bg1/3.png",
+        "/assets/games/flappy/backgrounds/bg1/4.png",
+        "/assets/games/flappy/backgrounds/bg1/5.png",
+        "/assets/games/flappy/backgrounds/bg1/6.png"
+      ],
+      "reference": [
+        "/assets/games/flappy/backgrounds/bg1/orig.png",
+        "/assets/games/flappy/backgrounds/bg1/orig_big.png"
+      ]
+    },
+    {
+      "layers": [
+        "/assets/games/flappy/backgrounds/bg2/1.png",
+        "/assets/games/flappy/backgrounds/bg2/2.png",
+        "/assets/games/flappy/backgrounds/bg2/3.png",
+        "/assets/games/flappy/backgrounds/bg2/4.png"
+      ],
+      "reference": [
+        "/assets/games/flappy/backgrounds/bg2/orig.png",
+        "/assets/games/flappy/backgrounds/bg2/orig_big.png"
+      ]
+    },
+    {
+      "layers": [
+        "/assets/games/flappy/backgrounds/bg3/1.png",
+        "/assets/games/flappy/backgrounds/bg3/2.png",
+        "/assets/games/flappy/backgrounds/bg3/3.png",
+        "/assets/games/flappy/backgrounds/bg3/4.png"
+      ],
+      "reference": [
+        "/assets/games/flappy/backgrounds/bg3/orig.png",
+        "/assets/games/flappy/backgrounds/bg3/orig_big.png"
+      ]
+    },
+    {
+      "layers": [
+        "/assets/games/flappy/backgrounds/bg4/1.png",
+        "/assets/games/flappy/backgrounds/bg4/2.png",
+        "/assets/games/flappy/backgrounds/bg4/3.png"
+      ],
+      "reference": [
+        "/assets/games/flappy/backgrounds/bg4/orig.png",
+        "/assets/games/flappy/backgrounds/bg4/orig_big.png"
+      ]
+    }
+  ],
+  "photos": [
+    "/assets/games/flappy/obstacles/01.jpeg",
+    "/assets/games/flappy/obstacles/02.jpeg",
+    "/assets/games/flappy/obstacles/03.jpeg",
+    "/assets/games/flappy/obstacles/04.jpeg",
+    "/assets/games/flappy/obstacles/05.jpeg",
+    "/assets/games/flappy/obstacles/06.jpeg",
+    "/assets/games/flappy/obstacles/07.jpeg",
+    "/assets/games/flappy/obstacles/08.jpeg",
+    "/assets/games/flappy/obstacles/09.jpeg",
+    "/assets/games/flappy/obstacles/10.jpeg",
+    "/assets/games/flappy/obstacles/11.jpeg",
+    "/assets/games/flappy/obstacles/12.jpeg",
+    "/assets/games/flappy/obstacles/13.jpeg",
+    "/assets/games/flappy/obstacles/14.jpeg",
+    "/assets/games/flappy/obstacles/15.jpeg",
+    "/assets/games/flappy/obstacles/16.jpeg",
+    "/assets/games/flappy/obstacles/17.jpeg",
+    "/assets/games/flappy/obstacles/18.jpeg",
+    "/assets/games/flappy/obstacles/19.jpeg",
+    "/assets/games/flappy/obstacles/20.jpeg",
+    "/assets/games/flappy/obstacles/21.jpeg",
+    "/assets/games/flappy/obstacles/22.jpeg",
+    "/assets/games/flappy/obstacles/23.jpeg",
+    "/assets/games/flappy/obstacles/24.jpeg",
+    "/assets/games/flappy/obstacles/25.jpeg",
+    "/assets/games/flappy/obstacles/26.jpeg",
+    "/assets/games/flappy/obstacles/27.jpeg",
+    "/assets/games/flappy/obstacles/28.jpeg",
+    "/assets/games/flappy/obstacles/29.jpeg",
+    "/assets/games/flappy/obstacles/30.jpeg",
+    "/assets/games/flappy/obstacles/31.jpeg",
+    "/assets/games/flappy/obstacles/32.jpeg"
+  ],
+  "audio": {
+    "background": "/assets/games/audio/background.mp3",
+    "hit": "/assets/games/audio/hit.mp3",
+    "horror_hit": "/assets/games/audio/horror_hit.mp3",
+    "lose": "/assets/games/audio/lose.mp3",
+    "pet": "/assets/games/audio/pet.mp3",
+    "snore": "/assets/games/audio/snore.mp3",
+    "win": "/assets/games/audio/win.mp3"
+  }
+}

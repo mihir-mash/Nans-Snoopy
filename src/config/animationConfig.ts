@@ -1,0 +1,17 @@
+export const animation = {
+  sleepFrame: 1000,
+  blinkEvery: 4500,
+  blinkDuration: 170,
+  wakeBounce: 460,
+  hurtRecoil: 320,
+  petting: 5000,
+  heartEvery: 155,
+  heartLifetime: 1250,
+  lovingBounce: 550,
+  lilyFlight: 950,
+  dialogueFade: 180,
+  cloudLap: 180000,
+  screenChange: 160,
+  tileFlip: 350,
+  tileStagger: 80,
+}

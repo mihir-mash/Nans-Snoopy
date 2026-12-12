@@ -1,0 +1,58 @@
+{
+  "firstWakeUp": "Happy Birthday Anouk!",
+  "wakeUp": [
+    "Good morning, {nickname}!"
+  ],
+  "idle": [
+    "Come sit with me, {nickname}."
+  ],
+  "hurt": [
+    "Ouch {nickname}!",
+    "What was that for?"
+  ],
+  "petting": [
+    "Hehehe",
+    "That feels nice!"
+  ],
+  "loving": [
+    "You're my favourite human!"
+  ],
+  "lily": [
+    "This one's for you, {nickname}!"
+  ],
+  "fed": [
+    "Yummy!",
+    "One more, please?"
+  ],
+  "teased": [
+    "That's not fair, {nickname}!"
+  ],
+  "sleeping": [],
+  "ticTacToeWin": [
+    "You beat me!"
+  ],
+  "ticTacToeLose": [
+    "Another round?"
+  ],
+  "ticTacToeDraw": [
+    "We're equally good!"
+  ],
+  "flappyStart": [
+    "Let's fly!"
+  ],
+  "flappyLose": [
+    "Oops!"
+  ],
+  "flappyReward": [
+    "A lily for you!"
+  ],
+  "flappyHighScore": [
+    "A new high score!"
+  ],
+  "wordleWin": [
+    "You're so smart!"
+  ],
+  "wordleLose": [
+    "You'll get the next one!"
+  ]
+}

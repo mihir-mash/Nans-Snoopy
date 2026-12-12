@@ -1,0 +1,15 @@
+export const petConfig = {
+  idleAfter: 10000,
+  sleepAfter: 60000,
+  firstGreeting: 4000,
+  dialogueTime: 3600,
+  hurtTime: 1550,
+  reactionTime: 2300,
+  lilyTime: 2800,
+  rubGap: 380,
+  rubDistance: 11,
+  tapDistance: 10,
+  tapTime: 420,
+  mouthRadius: 0.19,
+  teaseWithdrawal: 0.28,
+}
