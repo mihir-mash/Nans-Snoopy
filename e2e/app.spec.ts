@@ -32,8 +32,12 @@ test('wake, continuous rubbing, loving click, reward persistence and collection'
     await page.clock.runFor(95)
     await page.mouse.move(x + (i % 2 ? 12 : -12), y)
   }
+  await expect(actor.locator('img')).toHaveAttribute('src', '/display/love.png')
+  expect((await readSave(page)).lilyCount || 0).toBe(0)
   await page.mouse.up()
   await expect(actor).toHaveClass(/loving/)
+  await page.clock.runFor(61000)
+  await expect(actor.locator('img')).toHaveAttribute('src', '/display/love.png')
   expect((await readSave(page)).lilyCount || 0).toBe(0)
   await actor.click()
   await actor.click()

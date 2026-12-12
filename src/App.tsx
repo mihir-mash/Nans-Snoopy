@@ -8,7 +8,7 @@ import { Wordle } from './games/word/Wordle'
 import { Flappy } from './games/flappy/Flappy'
 import { Collection } from './ui/Collection'
 import { Icon, Modal, Sprite } from './ui/parts'
-import { commit, isSessionOnly, useProgress } from './state/store'
+import { commit, useProgress } from './state/store'
 import { installAudio, syncAudio } from './state/audio'
 
 type Screen = 'home' | 'tic' | 'flight' | 'word' | 'flowers'
@@ -169,10 +169,6 @@ export default function App() {
         <span>
           <Icon name="heart" size={15} /> Made for {appConfig.recipient}
         </span>
-        <span>
-          <i className="save-light" />
-          {isSessionOnly() ? 'Session only' : 'Saved on this device'}
-        </span>
       </footer>
       {modal === 'guide' && (
         <Modal title="Care guide" close={() => setModal(null)}>
@@ -190,6 +186,10 @@ export default function App() {
               <dd>
                 Rub his head for five seconds. When he holds a heart, tap it to collect a lily.
               </dd>
+            </div>
+            <div>
+              <dt>Move him</dt>
+              <dd>Hold his body briefly, then drag him to another spot on the grass.</dd>
             </div>
             <div>
               <dt>Feed him</dt>

@@ -7,8 +7,7 @@ for (const [name, source] of Object.entries({
   'SCOWL.txt': 'liscences/wordlist-Copyright.txt',
   'Northleaf.txt': 'liscences/northleaft.txt',
   'Craftpix.txt': 'liscences/craftpix.txt',
-  'Pixelify-Sans.txt': 'node_modules/@fontsource/pixelify-sans/LICENSE',
-  'DM-Sans.txt': 'node_modules/@fontsource-variable/dm-sans/LICENSE',
+  'Nunito.txt': 'node_modules/@fontsource-variable/nunito/LICENSE',
 }))
   await copyFile(source, path.join(dist, 'notices', name))
 const inventory = JSON.parse(await readFile('src/config/assetInventory.json', 'utf8'))

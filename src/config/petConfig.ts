@@ -10,6 +10,9 @@ export const petConfig = {
   rubDistance: 11,
   tapDistance: 10,
   tapTime: 420,
+  dragHold: 300,
+  dragDistance: 9,
+  headSlop: 12,
   mouthRadius: 0.19,
   teaseWithdrawal: 0.28,
 }

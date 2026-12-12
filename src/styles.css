@@ -7,8 +7,7 @@
   --ink: #35352e;
   --edge: #45463b;
   --muted: #686b5c;
-  --px: 'Pixelify Sans', monospace;
-  --body: 'DM Sans Variable', system-ui, sans-serif;
+  --body: 'Nunito Variable', system-ui, sans-serif;
   font: 16px var(--body);
   color: var(--ink);
   background: var(--sky);
@@ -70,7 +69,7 @@ h1,
 h2,
 h3,
 strong {
-  font-family: var(--px);
+  font-family: var(--body);
 }
 button,
 summary {
@@ -151,22 +150,8 @@ img {
   font-weight: 700;
   font-size: clamp(34px, 3.6vw, 54px);
   line-height: 1.1;
-  letter-spacing: -2.4px;
+  letter-spacing: -1.4px;
   color: #343b39;
-}
-.brand p {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  font-weight: 640;
-  color: #4d6266;
-  letter-spacing: 0.3px;
-  margin-top: 3px;
-}
-.brand p b {
-  font-size: 10px;
-  color: #7a8270;
 }
 .guide-button,
 .care-guide,
@@ -182,7 +167,7 @@ img {
   justify-content: center;
 }
 .guide-button {
-  font: 600 16px var(--px);
+  font: 600 16px var(--body);
   min-height: 38px;
   padding: 5px 14px;
   background: #e8f2ec;
@@ -232,25 +217,6 @@ img {
   width: 28px;
   height: 28px;
 }
-.mood-tag {
-  font: 500 13px var(--px);
-  border: 1.5px solid #919780;
-  background: #edf1db;
-  border-radius: 4px;
-  padding: 4px 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-.mood-tag i,
-.save-light {
-  width: 7px;
-  height: 7px;
-  background: #739062;
-  box-shadow: inset 0 0 0 1px #607d56;
-  display: inline-block;
-}
 .meadow-scene {
   min-height: 0;
   flex: 1;
@@ -296,10 +262,10 @@ img {
   left: 0;
 }
 .pet-anchor {
-  --body-height: clamp(90px, 33cqh, 181px);
   position: absolute;
-  bottom: 13%;
-  left: 46%;
+  top: calc(100% * var(--pet-y));
+  left: calc(100% * var(--pet-x));
+  transform: translateY(-100%);
   height: calc(var(--body-height) * var(--pose-scale));
   width: 0;
   z-index: 2;
@@ -435,7 +401,7 @@ img {
   position: absolute;
   top: 4%;
   left: 0;
-  font: bold 20px var(--px);
+  font: bold 20px var(--body);
   pointer-events: none;
   animation: zzz 3.5s ease-out infinite;
 }
@@ -491,40 +457,51 @@ img {
   box-shadow: 1px 2px 0 #849561;
   padding: 2px 8px;
   border-radius: 4px;
-  font: 600 13px var(--px);
+  font: 600 13px var(--body);
   margin-top: 1px;
 }
 .treat-house:active {
   cursor: grabbing;
 }
-.bubble {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: calc(100% + 16px);
-  transform: translateX(-50%);
-  background: var(--cream);
-  border: 2px solid var(--edge);
-  box-shadow: 2px 3px 0 #52674677;
-  border-radius: 8px;
-  padding: 9px 13px;
-  font: 600 clamp(14px, 2.3cqw, 21px) / 1.26 var(--px);
-  width: max-content;
-  max-width: min(62cqw, 320px);
-  max-height: 30cqh;
-  overflow: auto;
+.bubble,
+.bubble-measure {
+  --page-controls-height: 34px;
+  width: var(--bubble-width);
+  padding: 7px 10px;
+  border: 2px solid transparent;
+  font: 700 clamp(14px, 2.3cqw, 19px) / 1.3 var(--body);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: center;
-  animation:
-    bubbleIn var(--dialogueFade) ease-out,
-    bubbleOut var(--dialogueFade) calc(var(--bubble-life) - var(--dialogueFade)) forwards;
+}
+.bubble {
+  position: absolute;
+  z-index: 4;
+  left: clamp(
+    8px,
+    calc(var(--pet-center) - var(--bubble-width) / 2),
+    calc(100% - var(--bubble-width) - 8px)
+  );
+  bottom: calc(16% - 8% * var(--pet-y) + var(--body-height) * var(--pose-scale) + 13px);
+  background: var(--cream);
+  border-color: var(--edge);
+  box-shadow: 2px 3px 0 #52674677;
+  border-radius: 8px;
+  animation: bubbleIn var(--dialogueFade) ease-out;
+  pointer-events: none;
 }
 .bubble:after {
   content: '';
   position: absolute;
   bottom: -5px;
-  left: 50%;
+  left: clamp(
+    9px,
+    calc(
+      var(--bubble-width) / 2 + min(0px, var(--pet-center) - var(--bubble-width) / 2 - 8px) +
+        max(0px, var(--pet-center) + var(--bubble-width) / 2 + 8px - 100cqw)
+    ),
+    calc(100% - 12px)
+  );
   width: 7px;
   height: 7px;
   border-right: 2px solid var(--edge);
@@ -532,15 +509,53 @@ img {
   transform: rotate(45deg);
   background: var(--cream);
 }
+.bubble-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  top: 5px;
+  height: max(0px, calc(84cqh - var(--body-height) * 1.19 - 19px));
+  contain: strict;
+}
+.bubble-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.bubble-controls button {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: #eee2c7;
+  pointer-events: auto;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .bubble.is-paged,
+  .bubble-measure.is-paged {
+    --page-controls-height: 0px;
+    padding-right: 67px;
+  }
+  .bubble-controls {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    font-size: 10px;
+  }
+  .bubble-controls button {
+    min-height: 24px;
+  }
+}
 @keyframes bubbleIn {
   from {
     opacity: 0;
     scale: 0.95;
-  }
-}
-@keyframes bubbleOut {
-  to {
-    opacity: 0;
   }
 }
 .float-heart,
@@ -603,7 +618,7 @@ img {
 .care-guide {
   margin-left: auto;
   white-space: nowrap;
-  font: 500 15px var(--px);
+  font: 500 15px var(--body);
   padding: 8px 10px;
   background: #f3ecd7;
 }
@@ -734,7 +749,7 @@ img {
   margin-top: 12px;
 }
 .sound-controls button {
-  font: 500 15px var(--px);
+  font: 500 15px var(--body);
   gap: 6px;
   padding: 7px 7px;
   flex: 1;
@@ -788,11 +803,6 @@ img {
 .app-foot span {
   gap: 8px;
 }
-.app-foot .save-light {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
 dialog {
   background: transparent;
   border: 0;
@@ -822,7 +832,7 @@ dialog::backdrop {
   font-weight: 600;
 }
 .modal-paper header button {
-  font: 24px var(--px);
+  font: 24px var(--body);
   width: 32px;
   height: 30px;
 }
@@ -850,7 +860,7 @@ dialog::backdrop {
   border-top: 1px dashed #c3c3ab;
 }
 .guide-list dt {
-  font: bold 17px var(--px);
+  font: bold 17px var(--body);
   margin-bottom: 2px;
 }
 .guide-list dd {
@@ -960,9 +970,6 @@ dialog::backdrop {
     height: 43px;
     min-height: 40px;
   }
-  .brand p {
-    font-size: 11px;
-  }
   .lily-stamp {
     height: 35px;
   }
@@ -1030,14 +1037,6 @@ dialog::backdrop {
     font-size: clamp(24px, 6vw, 39px);
     letter-spacing: -1.4px;
   }
-  .brand p {
-    font-size: 10px;
-    gap: 5px;
-    margin-top: 1px;
-  }
-  .brand p b {
-    font-size: 8px;
-  }
   .guide-button {
     width: 35px;
     min-height: 33px;
@@ -1070,15 +1069,6 @@ dialog::backdrop {
   .window-bar h2 .icon {
     width: 18px !important;
     height: 18px !important;
-  }
-  .mood-tag {
-    font-size: 10px;
-    gap: 4px;
-    padding: 3px 4px;
-  }
-  .mood-tag i {
-    width: 5px;
-    height: 5px;
   }
   .side {
     display: flex;
@@ -1136,7 +1126,7 @@ dialog::backdrop {
   }
   .mobile-name {
     display: block;
-    font: 600 12px/1 var(--px);
+    font: 600 12px/1 var(--body);
   }
   .collection-link {
     flex-direction: column;
@@ -1180,7 +1170,7 @@ dialog::backdrop {
     width: 100%;
     padding: 0;
     height: 24px;
-    font: 20px/1 var(--px);
+    font: 20px/1 var(--body);
   }
   .care-strip {
     padding: 10px 8px;
@@ -1206,11 +1196,7 @@ dialog::backdrop {
   .care-guide {
     display: none;
   }
-  .pet-anchor {
-    --body-height: clamp(92px, 25cqh, 136px);
-    left: 43%;
-    bottom: 14%;
-  }
+
   .treat-house {
     right: 3%;
     bottom: 7%;
@@ -1274,7 +1260,6 @@ dialog::backdrop {
     width: 26px !important;
     height: 26px !important;
   }
-  .brand p,
   .app-foot {
     display: none;
   }
@@ -1429,9 +1414,7 @@ dialog::backdrop {
     font-size: 12px;
     padding: 4px 7px;
   }
-  .pet-anchor {
-    --body-height: clamp(55px, 33cqh, 100px);
-  }
+
   .treat-house {
     bottom: 8%;
   }
@@ -1503,4 +1486,58 @@ dialog::backdrop {
   box-shadow:
     0 2px 0 var(--edge),
     inset 0 0 0 2px #fff5da;
+}
+
+.meadow-scene {
+  --body-height: clamp(62px, 33cqh, 181px);
+  --house-size: clamp(67px, 16cqw, 152px);
+  --house-right: 7cqw;
+  --pose-margin: calc(var(--body-height) * 0.52 + 6px);
+  --travel-right: calc(var(--house-right) + var(--house-size) + var(--pose-margin));
+  --pet-center: calc(
+    var(--pose-margin) + (100cqw - var(--pose-margin) - var(--travel-right)) * var(--pet-x)
+  );
+  --bubble-width: min(320px, calc(100cqw - 16px));
+}
+.meadow-travel {
+  position: absolute;
+  inset: 84% var(--travel-right) 8% var(--pose-margin);
+  pointer-events: none;
+}
+.meadow-travel .actor {
+  pointer-events: auto;
+}
+.treat-house {
+  right: var(--house-right);
+}
+.treat-house > img {
+  width: var(--house-size);
+}
+.lifted .actor {
+  cursor: grabbing;
+}
+.lifted .pet-motion {
+  animation: none;
+  transform: translateY(-7px) rotate(-3deg) scale(1.025);
+}
+.lifted .pet-shadow {
+  animation: none;
+  opacity: 0.52;
+  scale: 0.84;
+}
+.pose-idle.landed {
+  animation: wake var(--wakeBounce) ease-out;
+}
+@media (max-width: 750px) {
+  .meadow-scene {
+    --body-height: clamp(60px, min(25cqh, 43cqw), 136px);
+    --house-size: clamp(48px, 21cqw, 86px);
+    --house-right: 3cqw;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .meadow-scene {
+    --body-height: clamp(42px, 30cqh, 100px);
+    --house-size: clamp(44px, 14cqw, 80px);
+  }
 }

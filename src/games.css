@@ -3,7 +3,7 @@
   background: #fbf5e6;
 }
 .back-button {
-  font: 600 14px var(--px);
+  font: 600 14px var(--body);
   gap: 6px;
   padding: 5px 9px;
   white-space: nowrap;
@@ -12,7 +12,7 @@
   transform: rotate(180deg);
 }
 .action {
-  font: 600 16px var(--px);
+  font: 600 16px var(--body);
   min-height: 34px;
   padding: 6px 13px;
   background: #f7d58e;
@@ -67,7 +67,7 @@
   gap: 4px;
   padding: 7px 5px;
   min-width: 0;
-  font: 500 13px var(--px);
+  font: 500 13px var(--body);
   background: #faf3de;
 }
 .characters .sprite {
@@ -81,7 +81,7 @@
 }
 .segments button,
 .text-button {
-  font: 500 14px var(--px);
+  font: 500 14px var(--body);
   border: 1.5px solid #aeab92;
   border-radius: 4px;
   padding: 5px 7px;
@@ -102,7 +102,7 @@
   gap: 15px;
 }
 .turn-label {
-  font: 600 21px var(--px);
+  font: 600 21px var(--body);
 }
 .tic-board {
   display: grid;
@@ -191,7 +191,7 @@
   border: 2px solid #a6a895;
   background: #fffdf3;
   border-radius: 3px;
-  font: 700 clamp(16px, 6cqh, 27px) var(--px);
+  font: 700 clamp(16px, 6cqh, 27px) var(--body);
   min-height: 0;
 }
 .tile span {
@@ -211,7 +211,7 @@
   height: auto;
 }
 .word-friend p {
-  font: 500 12px var(--px);
+  font: 500 12px var(--body);
   text-align: center;
 }
 .tile.correct,
@@ -277,7 +277,7 @@
   gap: 4px;
 }
 .word-key {
-  font: 600 17px var(--px);
+  font: 600 17px var(--body);
   background: #e6e4d3;
   border: 1.5px solid #969984;
   border-radius: 4px;
@@ -324,7 +324,7 @@
   border: 2px solid var(--edge);
   border-radius: 5px;
   background: #fff8e8;
-  font: 600 15px var(--px);
+  font: 600 15px var(--body);
 }
 .flight-hud span {
   background: #f1ebd4;
@@ -359,7 +359,7 @@
   font-size: 13px;
 }
 .flight-card .game-line {
-  font: 500 18px var(--px);
+  font: 500 18px var(--body);
 }
 .flight-card.impact > .sprite {
   animation: recoil 0.3s;
@@ -382,7 +382,7 @@
   right: 12px;
   top: 54px;
   background: var(--cream);
-  font: 500 16px var(--px);
+  font: 500 16px var(--body);
   padding: 4px 7px;
   display: flex;
   align-items: center;

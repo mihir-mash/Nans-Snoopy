@@ -19,6 +19,7 @@ Open the loopback URL printed by Vite, normally `http://127.0.0.1:5173`. Press C
 ## Playing
 
 - **Pet care.** A quick tap wakes Snoopy. His first greeting lasts about four seconds. Once awake, a quick tap startles him. Rub back and forth across his head for five seconds to make him hold a heart. Release, then tap him once to receive a lily. Another complete rub can earn another flower.
+- **Move Snoopy.** Hold his body briefly, then drag him to another spot on the grass. He stays there when you return from a game.
 - **Treats.** Drag from the red treat house and release the biscuit at Snoopy’s mouth. Pause near his mouth and deliberately pull away to tease him. An unused biscuit returns to the dispenser.
 - **Rest.** Snoopy sits after ten seconds of inactivity and sleeps after sixty seconds measured from the last interaction. Games, the care guide, and backgrounding the app pause his clock.
 - **Tic-tac-toe.** Pick Snoopy or Woodstock and choose Easy, Medium, or Hard. Woodstock opens. A line of three wins one lily. Changing a character or difficulty starts a fresh board. Hard uses minimax.
@@ -38,7 +39,7 @@ Edit [src/content/dialogues.json](src/content/dialogues.json). The first greetin
 ]
 ```
 
-Each event advances only its own counter. After the last line, that category starts again at the first. Normal wake-ups have a different counter from the first birthday greeting. An empty list hides the bubble. Use `\n` inside a JSON string for a line break. Names can be written literally or inserted using `{name}` and `{nickname}`. Keep the category names and valid JSON punctuation. The loader picks up edited text without React changes.
+Each event advances only its own counter. After the last line, that category starts again at the first. Normal wake-ups have a different counter from the first birthday greeting. An empty list hides the bubble. Use `\n` inside a JSON string for a line break. Names can be written literally or inserted using `{name}` and `{nickname}`. Keep the category names and valid JSON punctuation. Long messages offer a Next button to read each page. The loader picks up edited text without React changes.
 
 ## Change settings
 
@@ -57,7 +58,7 @@ The main layout lives in `src/App.tsx`. Pet transitions and gesture tracking liv
 
 ## Artwork, photographs, and sound
 
-The [asset inventory](src/config/assetInventory.json) maps all 87 supplied files under `public/assets`. The originals remain in their supplied folders and retain their filenames, including the uppercase S in `Sleep_1.png`.
+The [asset inventory](src/config/assetInventory.json) maps all 88 supplied files under `public/assets`. The originals remain in their supplied folders and retain their filenames, including the uppercase S in `Sleep_1.png`.
 
 | Supplied folder | Use |
 | --- | --- |
@@ -67,7 +68,7 @@ The [asset inventory](src/config/assetInventory.json) maps all 87 supplied files
 | `games/tic-tac-toe/` | `x.png` is Woodstock and `snoopy_o.png` is Snoopy. |
 | `games/flappy/` | `fly.png` for flight and `crash.png` for landing. The four background packs use 6, 4, 4, and 3 numbered layers. The original composites are retained as references. |
 | `games/flappy/obstacles/` | All 32 original JPEGs, `01.jpeg` through `32.jpeg`, cropped to the pipe silhouettes at render time. Photographs use smooth filtering while character sprites use pixel rendering. |
-| `games/audio/` | `background.mp3` streams across screens. `snore.mp3` loops in the sleeping meadow. `hit.mp3`, `pet.mp3`, `win.mp3`, and `lose.mp3` accompany events. `horror_hit.mp3` is inventoried as the optional alternate impact sound. |
+| `games/audio/` | `background.mp3` streams across screens. `snore.mp3` loops in the sleeping meadow. `hit.mp3`, `pet.mp3`, `win.mp3`, and `lose.mp3` accompany events. `whimper.mp3` plays when Snoopy is teased. `horror_hit.mp3` is inventoried as the optional alternate impact sound. |
 
 The display copies in `public/display/` remove transparent padding and isolated export specks. Both sleeping frames share one crop. The poses share a foot baseline and have individual display heights to preserve posture. The three app icons use the supplied Snoopy marker. Interface icons and the biscuit dispenser are pixel geometry.
 
@@ -128,4 +129,4 @@ The production service worker caches the shell, fonts, display sprites, backgrou
 
 The cache version includes content hashes. After an update, closing all open copies lets the next worker activate and replace old app caches. Progress uses separate storage and survives normal app updates at the same origin. Local sessions on different devices, hostnames, ports, or installed browser contexts can have separate collections.
 
-An authorized device can retain cached photos after sign-out. Clear the site’s stored data on that device to remove cached assets and local progress. Browser storage quotas, private browsing, and storage eviction can affect retention. When a save write fails, the footer reports **Session only** and the app continues in memory. [MDN’s browser storage guide](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
+An authorized device can retain cached photos after sign-out. Clear the site’s stored data on that device to remove cached assets and local progress. Browser storage quotas, private browsing, and storage eviction can affect retention. When a save write fails, the app continues in memory. [MDN’s browser storage guide](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)

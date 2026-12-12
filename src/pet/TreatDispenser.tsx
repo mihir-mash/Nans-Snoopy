@@ -20,22 +20,30 @@ type Treat = {
 
 type DispenserProps = {
   actor: RefObject<HTMLButtonElement | null>
+  owner: RefObject<number | null>
   mood: Mood
   active: boolean
   send: (action: PetEvent) => void
   setNear: (near: boolean) => void
 }
-export function TreatDispenser({ actor, mood, active, send, setNear }: DispenserProps) {
+export function TreatDispenser({ actor, owner, mood, active, send, setNear }: DispenserProps) {
   const house = useRef<HTMLButtonElement>(null)
   const [treat, setTreat] = useState<Treat | null>(null),
     drag = useRef<Treat | null>(null)
   useEffect(() => {
-    if (!active) {
+    function cancel() {
+      const pointer = drag.current?.id
+      if (pointer === undefined) return
       drag.current = null
+      owner.current = null
+      if (house.current?.hasPointerCapture(pointer)) house.current.releasePointerCapture(pointer)
       setTreat(null)
       setNear(false)
     }
-  }, [active, setNear])
+    if (!active) cancel()
+    window.addEventListener('blur', cancel)
+    return () => window.removeEventListener('blur', cancel)
+  }, [active, owner, setNear])
   function mouth(x: number, y: number) {
     const b = actor.current!.getBoundingClientRect()
     const mx = b.left + b.width * (mood === 'idle' ? 0.79 : 0.19),
@@ -47,7 +55,8 @@ export function TreatDispenser({ actor, mood, active, send, setNear }: Dispenser
     }
   }
   function startTreat(e: ReactPointer<HTMLButtonElement>) {
-    if (!e.isPrimary || e.button !== 0) return
+    if (!e.isPrimary || e.button !== 0 || owner.current !== null) return
+    owner.current = e.pointerId
     send('activity')
     e.currentTarget.setPointerCapture(e.pointerId)
     drag.current = {
@@ -106,6 +115,7 @@ export function TreatDispenser({ actor, mood, active, send, setNear }: Dispenser
     )
     anim.onfinish = () => crumb.remove()
     drag.current = null
+    owner.current = null
     setTreat(null)
     setNear(false)
   }
@@ -119,8 +129,9 @@ export function TreatDispenser({ actor, mood, active, send, setNear }: Dispenser
         onPointerMove={moveTreat}
         onPointerUp={(e) => endTreat(e)}
         onPointerCancel={(e) => endTreat(e, true)}
+        onLostPointerCapture={(e) => endTreat(e, true)}
         onClick={(e) => {
-          if (e.detail === 0) send('feed')
+          if (e.detail === 0 && owner.current === null) send('feed')
         }}
       >
         <img className="pixel" src="/ui/treat-house.png" draggable={false} alt="" />

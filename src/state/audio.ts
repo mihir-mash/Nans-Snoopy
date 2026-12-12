@@ -2,7 +2,8 @@ import { assets } from '../config/assetManifest'
 import { audioConfig } from '../config/audioConfig'
 import { snapshot } from './store'
 
-type Sound = Exclude<keyof typeof assets.audio, 'background' | 'snore'>
+type Sound = (typeof audioConfig.effects)[keyof typeof audioConfig.effects]
+const audioFiles: Partial<Record<'snore' | Sound, string>> = assets.audio
 let context: AudioContext | undefined
 let music: HTMLAudioElement | undefined
 let musicGain: GainNode | undefined,
@@ -15,9 +16,11 @@ let snorePending = false,
   unlocked = false
 const buffers = new Map<string, Promise<AudioBuffer | null>>()
 function buffer(name: 'snore' | Sound) {
+  const url = audioFiles[name]
+  if (!url) return Promise.resolve(null)
   let pending = buffers.get(name)
   if (!pending) {
-    pending = fetch(assets.audio[name])
+    pending = fetch(url)
       .then(async (response) => {
         if (!response.ok) throw new Error('Audio unavailable')
         return context!.decodeAudioData(await response.arrayBuffer())

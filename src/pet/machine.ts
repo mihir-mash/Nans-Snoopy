@@ -75,25 +75,34 @@ export type Gesture = {
   y: number
   start: number
   last: number
+  lastHead?: number
+  outsideHead?: boolean
   distance: number
   headDistance: number
   rubbing: number
   moved: boolean
 }
+export type BodyIntent = 'pending' | 'drag' | 'cancelled'
+export function bodyIntent(intent: BodyIntent, distance: number, elapsed: number): BodyIntent {
+  if (intent !== 'pending' || distance < c.dragDistance) return intent
+  return elapsed >= c.dragHold ? 'drag' : 'cancelled'
+}
 export function moveGesture(g: Gesture, x: number, y: number, head: boolean, now: number) {
   const distance = Math.hypot(x - g.x, y - g.y)
   if (distance < 1.2) return false
-  const dt = now - g.last
   g.distance += distance
   g.moved ||= g.distance >= c.tapDistance
-  if (!head || dt > c.rubGap) {
+  const gap = now - (g.lastHead ?? g.start)
+  if (gap > c.rubGap) {
     g.rubbing = 0
     g.headDistance = 0
   }
   if (head) {
+    if (g.lastHead !== undefined && !g.outsideHead && gap <= c.rubGap) g.rubbing += gap
     g.headDistance += distance
-    if (dt <= c.rubGap) g.rubbing += dt
+    g.lastHead = now
   }
+  g.outsideHead = !head
   g.x = x
   g.y = y
   g.last = now

@@ -1,3 +1,4 @@
+import { appConfig } from '../../config/appConfig'
 import { useEffect, useRef, useState } from 'react'
 import { Back, Icon, Sprite, celebrate } from '../../ui/parts'
 import {
@@ -84,6 +85,7 @@ export function TicTacToe({ back }: { back: () => void }) {
       document.removeEventListener('visibilitychange', schedule)
     }
   }, [turn, player, board, result, difficulty])
+  const opponent = player === 'snoopy' ? 'Woodstock' : 'Snoopy'
   const stats = data.tic.byDifficulty[difficulty]
   return (
     <section className="game-window framed active-screen tic-game">
@@ -146,11 +148,11 @@ export function TicTacToe({ back }: { back: () => void }) {
             {result === 'wins'
               ? 'You won a lily!'
               : result === 'losses'
-                ? 'Computer wins'
+                ? opponent + ' wins!'
                 : result === 'draws'
                   ? 'It’s a draw'
                   : turn === player
-                    ? 'Your turn'
+                    ? 'Your turn, ' + appConfig.nickname + '!'
                     : 'Computer’s turn…'}
           </strong>
           <div ref={grid} className="tic-board">

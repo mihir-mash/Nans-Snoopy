@@ -341,6 +341,7 @@
     "lose": "/assets/games/audio/lose.mp3",
     "pet": "/assets/games/audio/pet.mp3",
     "snore": "/assets/games/audio/snore.mp3",
+    "whimper": "/assets/games/audio/whimper.mp3",
     "win": "/assets/games/audio/win.mp3"
   }
 }

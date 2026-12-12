@@ -32,7 +32,8 @@ import {
   submitWord,
 } from '../src/state/progress'
 import { getLine } from '../src/content/dialogue'
-import { moveGesture, newPet, transition } from '../src/pet/machine'
+import { bodyIntent, moveGesture, newPet, transition, type Gesture } from '../src/pet/machine'
+import { petConfig } from '../src/config/petConfig'
 import { assets } from '../src/config/assetManifest'
 import { gameConfig } from '../src/config/gameConfig'
 
@@ -136,6 +137,34 @@ describe('word puzzles', () => {
   })
 })
 describe('meadow and dialogue', () => {
+  it('requires a body hold and real movement before committing to a drag', () => {
+    const { dragHold, dragDistance } = petConfig
+    expect(bodyIntent('pending', dragDistance - 1, dragHold + 5)).toBe('pending')
+    expect(bodyIntent('pending', dragDistance, dragHold - 1)).toBe('cancelled')
+    expect(bodyIntent('cancelled', dragDistance + 1, dragHold + 5)).toBe('cancelled')
+    expect(bodyIntent('pending', dragDistance, dragHold)).toBe('drag')
+    expect(bodyIntent('drag', 0, dragHold)).toBe('drag')
+  })
+  it('preserves the rub through a short excursion without counting time outside the head', () => {
+    const g: Gesture = {
+      id: 1,
+      x: 10,
+      y: 10,
+      start: 0,
+      last: 0,
+      distance: 0,
+      headDistance: 0,
+      rubbing: 0,
+      moved: false,
+    }
+    moveGesture(g, 25, 10, true, 100)
+    moveGesture(g, 10, 10, true, 200)
+    moveGesture(g, 25, 50, false, 300)
+    moveGesture(g, 25, 10, true, 400)
+    expect(g.rubbing).toBe(100)
+    moveGesture(g, 10, 10, true, 500)
+    expect(g.rubbing).toBe(200)
+  })
   it('sleeps until a direct interaction, then protects the first greeting', () => {
     let p = newPet()
     expect(transition(p, 'tick', 120000)).toBe(p)
